@@ -1,0 +1,39 @@
+services:
+  patient-service:
+    build: ./patient-service
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongodb
+
+  doctor-service:
+    build: ./doctor-service
+    ports:
+      - "5002:5002"
+    depends_on:
+      - mongodb
+
+  appointment-service:
+    build: ./appointment-service
+    ports:
+      - "5003:5003"
+    depends_on:
+      - patient-service
+      - doctor-service
+      - mongodb
+
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "5004:5004"
+
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
